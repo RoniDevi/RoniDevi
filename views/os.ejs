@@ -1,0 +1,202 @@
+<%- include('partials/header') %>
+
+<!-- Top Header section -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 border-b border-slate-800 mb-8 gap-4">
+    <div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white">Ordens de Serviço (O.S.)</h1>
+        <p class="text-slate-400 text-sm mt-1">Abra orçamentos, acompanhe reparações e emita recibos de serviços.</p>
+    </div>
+    <div>
+        <button onclick="toggleModal('modal-os')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-bold transition flex items-center gap-2 text-white">
+            <i data-lucide="plus" class="w-4 h-4"></i> Abrir Nova O.S.
+        </button>
+    </div>
+</div>
+
+<!-- OS Table / List Card -->
+<div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+    <% if (serviceOrders.length === 0) { %>
+        <p class="text-slate-500 text-sm py-12 text-center">Nenhuma Ordem de Serviço cadastrada.</p>
+    <% } else { %>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-300">
+                <thead>
+                    <tr class="border-b border-slate-800 text-slate-400 font-medium pb-2">
+                        <th class="py-3">O.S. #</th>
+                        <th class="py-3">Cliente</th>
+                        <th class="py-3">Dispositivo</th>
+                        <th class="py-3">Data de Entrada</th>
+                        <th class="py-3">Status</th>
+                        <th class="py-3">Status Pagamento</th>
+                        <th class="py-3 text-right">Preço Total</th>
+                        <th class="py-3 text-right">Ação</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                    <% serviceOrders.forEach(os => { %>
+                        <tr class="hover:bg-slate-800/20 transition">
+                            <td class="py-4">
+                                <span class="font-bold text-white text-base">#<%= os.id %></span>
+                            </td>
+                            <td class="py-4 font-semibold text-slate-100"><%= os.client_name %></td>
+                            <td class="py-4 text-xs font-semibold text-slate-400">
+                                <span class="px-2 py-0.5 bg-slate-800 border border-slate-700 rounded"><%= os.brand %> <%= os.model %></span>
+                            </td>
+                            <td class="py-4 text-xs text-slate-400">
+                                <%= new Date(os.entry_date).toLocaleDateString('pt-BR') %>
+                            </td>
+                            <td class="py-4">
+                                <% if (os.status === 'Aberto') { %>
+                                    <span class="px-2 py-0.5 bg-yellow-500/10 text-yellow-500 rounded text-xs font-bold border border-yellow-500/20">Aberto</span>
+                                <% } else if (os.status === 'Em Reparo') { %>
+                                    <span class="px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded text-xs font-bold border border-blue-500/20">Em Reparo</span>
+                                <% } else if (os.status === 'Aguardando Peças') { %>
+                                    <span class="px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded text-xs font-bold border border-orange-500/20">Aguardando Peças</span>
+                                <% } else if (os.status === 'Pronto') { %>
+                                    <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-xs font-bold border border-emerald-500/20">Pronto</span>
+                                <% } else if (os.status === 'Entregue') { %>
+                                    <span class="px-2 py-0.5 bg-indigo-500/10 text-indigo-400 rounded text-xs font-bold border border-indigo-500/20">Entregue</span>
+                                <% } else { %>
+                                    <span class="px-2 py-0.5 bg-slate-500/10 text-slate-400 rounded text-xs font-bold border border-slate-500/20"><%= os.status %></span>
+                                <% } %>
+                            </td>
+                            <td class="py-4 text-xs font-bold">
+                                <% if (os.payment_status === 'Pago') { %>
+                                    <span class="text-emerald-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Pago</span>
+                                <% } else { %>
+                                    <span class="text-yellow-500 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> Pendente</span>
+                                <% } %>
+                            </td>
+                            <td class="py-4 text-right font-bold text-white text-base">
+                                <%= formatCurrency(os.total_price) %>
+                            </td>
+                            <td class="py-4 text-right">
+                                <div class="flex items-center justify-end gap-1">
+                                    <a href="/os/<%= os.id %>" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold border border-slate-700 transition flex items-center gap-1">
+                                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Detalhar
+                                    </a>
+                                    <form action="/os/<%= os.id %>/deletar" method="POST" onsubmit="return confirm('Excluir esta Ordem de Serviço permanentemente?')" class="inline">
+                                        <button type="submit" class="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-lg transition">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</div>
+
+<!-- Modal: Abrir Nova O.S. -->
+<div id="modal-os" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl animate-in fade-in duration-150">
+        <!-- Header -->
+        <div class="flex items-center justify-between p-6 border-b border-slate-800 bg-slate-850">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="file-plus-2" class="text-indigo-400"></i> Abrir Ordem de Serviço
+            </h2>
+            <button onclick="toggleModal('modal-os')" class="text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <form action="/os/nova" method="POST" class="p-6 space-y-4">
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-400 uppercase">Selecione o Cliente *</label>
+                <select id="client_select" name="client_id" required onchange="filterDevicesByClient()"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                    <option value="">Selecione um cliente...</option>
+                    <% clients.forEach(c => { %>
+                        <option value="<%= c.id %>"><%= c.name %> - <%= c.phone %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-400 uppercase">Selecione o Dispositivo *</label>
+                <select id="device_select" name="device_id" required
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                    <option value="">Aguardando cliente...</option>
+                    <!-- JavaScript will load matching devices here -->
+                </select>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-400 uppercase">Defeito Reclamado / Observação de Entrada *</label>
+                <textarea name="problem_description" required rows="3" placeholder="Ex: Touchscreen com listras coloridas e sem resposta ao toque após queda leve de altura de 1 metro."
+                          class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Preço Inicial (Orçamento)</label>
+                    <input type="number" step="0.01" name="total_price" placeholder="Ex: 250.00"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Status Inicial</label>
+                    <select name="status" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                        <option value="Aberto">Aberto</option>
+                        <option value="Em Reparo">Em Reparo</option>
+                        <option value="Aguardando Peças">Aguardando Peças</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+                <button type="button" onclick="toggleModal('modal-os')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 font-semibold rounded-lg text-sm transition">
+                    Cancelar
+                </button>
+                <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-sm transition">
+                    Abrir O.S.
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // All devices data injected into JS variable
+    const allDevices = <%- JSON.stringify(devices) %>;
+
+    function filterDevicesByClient() {
+        const clientSelect = document.getElementById('client_select');
+        const deviceSelect = document.getElementById('device_select');
+        const selectedClientId = parseInt(clientSelect.value);
+
+        deviceSelect.innerHTML = '';
+
+        if (!selectedClientId) {
+            deviceSelect.innerHTML = '<option value="">Aguardando cliente...</option>';
+            return;
+        }
+
+        const filteredDevices = allDevices.filter(d => d.client_id === selectedClientId);
+
+        if (filteredDevices.length === 0) {
+            deviceSelect.innerHTML = '<option value="">Nenhum aparelho cadastrado para este cliente.</option>';
+        } else {
+            filteredDevices.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d.id;
+                opt.textContent = `${d.type}: ${d.brand} ${d.model} (${d.serial_number || 'Sem nº série'})`;
+                deviceSelect.appendChild(opt);
+            });
+        }
+    }
+
+    function toggleModal(id) {
+        const modal = document.getElementById(id);
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

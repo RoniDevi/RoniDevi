@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixGest - SaaS de Gestão para Assistências Técnicas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for nice UI elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans leading-normal tracking-normal">
+
+    <!-- Navbar -->
+    <nav class="border-b border-slate-800 bg-slate-900 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <span class="p-2 bg-indigo-600 rounded-lg text-white font-bold flex items-center justify-center">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </span>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">FixGest</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features" class="text-slate-300 hover:text-white transition">Funcionalidades</a>
+                    <a href="#pricing" class="text-slate-300 hover:text-white transition">Planos</a>
+                    <a href="/simulador" class="text-indigo-400 hover:text-indigo-300 transition font-medium">Simulador R$ 100k</a>
+                </div>
+                <div>
+                    <a href="/dashboard" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold transition text-sm shadow-lg shadow-indigo-600/30">
+                        Entrar no Sistema &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        O Sistema Oficial de Sucesso para Assistências Técnicas 🛠️
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+                        Organize sua Assistência e Lucre como os <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">Grandes Players</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0">
+                        Controle ordens de serviço (O.S.), peças de smartphone e computador, fluxo de caixa e histórico de clientes de forma descomplicada, 100% online.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="/dashboard" class="px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold transition text-center shadow-lg shadow-indigo-600/30 text-base">
+                            Começar Teste Grátis de 14 dias
+                        </a>
+                        <a href="/simulador" class="px-8 py-4 rounded-xl border border-slate-700 hover:border-slate-600 bg-slate-800/40 hover:bg-slate-800/80 font-semibold transition text-center text-base text-slate-300">
+                            Ver Simulador R$ 100k
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative">
+                    <!-- Dashboard Mockup Frame -->
+                    <div class="bg-slate-850 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden p-6 bg-slate-800/60 backdrop-blur-md">
+                        <div class="flex items-center gap-2 mb-4 border-b border-slate-700 pb-3">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="text-xs text-slate-500 font-mono ml-2">fixgest.com.br/dashboard</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-slate-900/80 rounded-xl border border-indigo-500/20">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2.5 bg-indigo-500/10 rounded-lg text-indigo-400">
+                                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Faturamento Mensal</p>
+                                        <p class="text-lg font-bold">R$ 18.450,00</p>
+                                    </div>
+                                </div>
+                                <span class="text-emerald-400 font-semibold text-xs">+12.4%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-slate-900/80 rounded-xl border border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2.5 bg-orange-500/10 rounded-lg text-orange-400">
+                                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Ordens de Serviço Ativas</p>
+                                        <p class="text-lg font-bold">32 Clientes</p>
+                                    </div>
+                                </div>
+                                <span class="bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded text-xs font-semibold">14 Prontos</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-slate-900/80 rounded-xl border border-red-500/20">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2.5 bg-red-500/10 rounded-lg text-red-400">
+                                        <i data-lucide="package" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Alerta de Estoque Baixo</p>
+                                        <p class="text-lg font-bold">Telas iPhone, Baterias S22</p>
+                                    </div>
+                                </div>
+                                <span class="text-red-400 text-xs font-semibold">Atenção</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Background glows -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-3xl -z-10"></div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-slate-950 border-t border-b border-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Tudo que sua assistência precisa para decolar</h2>
+                <p class="text-slate-400">Chega de usar planilhas complexas ou papéis que se perdem. Gerencie sua empresa de ponta a ponta de forma profissional.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- feature 1 -->
+                <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-4">
+                    <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl w-fit">
+                        <i data-lucide="file-check-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Gestão Completa de O.S.</h3>
+                    <p class="text-slate-400 text-sm">Abra ordens de serviço com rapidez, defina o laudo técnico, checklists e alterne o status. Imprima recibos profissionais para seus clientes.</p>
+                </div>
+                <!-- feature 2 -->
+                <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-4">
+                    <div class="p-3 bg-cyan-500/10 text-cyan-400 rounded-xl w-fit">
+                        <i data-lucide="boxes" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Controle de Estoque Inteligente</h3>
+                    <p class="text-slate-400 text-sm">Monitore peças delicadas como telas de smartphones, conectores de carga e memórias de notebook. Receba avisos de estoque baixo para nunca perder vendas.</p>
+                </div>
+                <!-- feature 3 -->
+                <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-4">
+                    <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit">
+                        <i data-lucide="dollar-sign" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Fluxo de Caixa Descomplicado</h3>
+                    <p class="text-slate-400 text-sm">Receitas e despesas integradas diretamente com as Ordens de Serviço faturadas. Saiba exatamente o seu lucro líquido no final do mês.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Planos simples para todos os tamanhos</h2>
+                <p class="text-slate-400">Escolha o plano perfeito para iniciar e escale conforme seu negócio cresce.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Plan 1 -->
+                <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <p class="text-xs uppercase font-extrabold tracking-wider text-indigo-400">Autônomo</p>
+                        <h3 class="text-2xl font-bold">Plano Starter</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-white">R$ 49</span>
+                            <span class="text-slate-400 font-semibold text-sm">,90/mês</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">Para técnicos autônomos que estão começando e querem se organizar.</p>
+                        <ul class="space-y-2 text-sm text-slate-300 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Até 100 O.S. Mensais</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Cadastro de 1 Dispositivo/Cliente</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Controle de Estoque Básico</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Suporte por E-mail</li>
+                        </ul>
+                    </div>
+                    <div class="pt-8">
+                        <a href="/dashboard" class="block w-full text-center py-3 px-4 rounded-xl border border-slate-700 hover:border-slate-600 bg-slate-800 hover:bg-slate-700 font-semibold text-sm transition">Escolher Starter</a>
+                    </div>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="p-8 rounded-2xl bg-indigo-950/40 border-2 border-indigo-500 relative flex flex-col justify-between shadow-2xl">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white font-semibold text-xs py-1 px-4 rounded-full uppercase tracking-wider">Mais Popular</span>
+                    <div class="space-y-4">
+                        <p class="text-xs uppercase font-extrabold tracking-wider text-indigo-400">Assistência</p>
+                        <h3 class="text-2xl font-bold">Plano Pro</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-white">R$ 99</span>
+                            <span class="text-indigo-300 font-semibold text-sm">,90/mês</span>
+                        </div>
+                        <p class="text-indigo-200 text-sm">Ideal para lojas de assistência em expansão com foco em velocidade.</p>
+                        <ul class="space-y-2 text-sm text-indigo-100 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Ordens de Serviço Ilimitadas</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Multi-dispositivos por cliente</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Alerta Inteligente de Estoque Mínimo</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Relatório Financeiro de Lucro Líquido</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Suporte prioritário via WhatsApp</li>
+                        </ul>
+                    </div>
+                    <div class="pt-8">
+                        <a href="/dashboard" class="block w-full text-center py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow-lg shadow-indigo-600/30">Assinar Plano Pro</a>
+                    </div>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <p class="text-xs uppercase font-extrabold tracking-wider text-indigo-400">Redes / Grandes Lojas</p>
+                        <h3 class="text-2xl font-bold">Plano Premium</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-white">R$ 199</span>
+                            <span class="text-slate-400 font-semibold text-sm">,90/mês</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">Desenvolvido para lojas maiores e redes de assistência técnica.</p>
+                        <ul class="space-y-2 text-sm text-slate-300 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Tudo do Plano Pro</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Múltiplos usuários simultâneos</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Gestão de múltiplas filiais</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Backup diário e automações avançadas</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Gerente de conta dedicado</li>
+                        </ul>
+                    </div>
+                    <div class="pt-8">
+                        <a href="/dashboard" class="block w-full text-center py-3 px-4 rounded-xl border border-slate-700 hover:border-slate-600 bg-slate-800 hover:bg-slate-700 font-semibold text-sm transition">Escolher Premium</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-12 text-center text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex items-center justify-center gap-2">
+                <span class="p-1.5 bg-indigo-600 rounded text-white flex items-center justify-center">
+                    <i data-lucide="wrench" class="w-4 h-4"></i>
+                </span>
+                <span class="font-bold text-slate-300">FixGest SaaS</span>
+            </div>
+            <p>&copy; 2025 FixGest. Todos os direitos reservados. Foco na jornada de R$ 100k em 6 meses.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
