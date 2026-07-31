@@ -1,0 +1,51 @@
+<!-- views/partials/sidebar.ejs -->
+<div class="fixed inset-y-0 left-0 w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between z-30">
+    <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+        <!-- Logo -->
+        <div class="flex items-center px-6 mb-8 gap-2">
+            <span class="p-1.5 bg-indigo-600 rounded-lg text-white font-bold flex items-center justify-center">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+            </span>
+            <span class="text-xl font-black tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">FixGest</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 px-3 space-y-1">
+            <a href="/dashboard" class="group flex items-center px-4 py-3 text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="layout-dashboard" class="mr-3 h-5 w-5 text-slate-400 group-hover:text-white"></i>
+                Dashboard
+            </a>
+            <a href="/clientes" class="group flex items-center px-4 py-3 text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="users" class="mr-3 h-5 w-5 text-slate-400 group-hover:text-white"></i>
+                Clientes
+            </a>
+            <a href="/os" class="group flex items-center px-4 py-3 text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="file-text" class="mr-3 h-5 w-5 text-slate-400 group-hover:text-white"></i>
+                Ordens de Serviço (O.S.)
+            </a>
+            <a href="/estoque" class="group flex items-center px-4 py-3 text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="boxes" class="mr-3 h-5 w-5 text-slate-400 group-hover:text-white"></i>
+                Estoque (Peças)
+            </a>
+            <a href="/financeiro" class="group flex items-center px-4 py-3 text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="dollar-sign" class="mr-3 h-5 w-5 text-slate-400 group-hover:text-white"></i>
+                Financeiro
+            </a>
+
+            <div class="pt-4 mt-4 border-t border-slate-800">
+                <a href="/simulador" class="group flex items-center px-4 py-3 text-sm font-bold rounded-xl text-indigo-400 hover:bg-indigo-950/40 hover:text-indigo-300 transition border border-indigo-500/20">
+                    <i data-lucide="calculator" class="mr-3 h-5 w-5 text-indigo-400"></i>
+                    Simulador R$ 100k
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Back to Landing Link -->
+    <div class="p-4 border-t border-slate-800">
+        <a href="/" class="group flex items-center px-4 py-2.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-300 transition">
+            <i data-lucide="log-out" class="mr-2 h-4 w-4"></i>
+            Sair (Voltar à Home)
+        </a>
+    </div>
+</div>

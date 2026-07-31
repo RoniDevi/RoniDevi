@@ -1,0 +1,203 @@
+<%- include('partials/header') %>
+
+<!-- Top bar -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 border-b border-slate-800 mb-8 gap-4">
+    <div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white">Dashboard Principal</h1>
+        <p class="text-slate-400 text-sm mt-1">Bem-vindo ao FixGest. Veja o estado atual da sua assistência técnica.</p>
+    </div>
+    <div class="flex items-center gap-3">
+        <a href="/os" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-bold transition flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> Nova O.S.
+        </a>
+        <a href="/clientes" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm font-semibold transition text-slate-300 border border-slate-700 flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Novo Cliente
+        </a>
+    </div>
+</div>
+
+<!-- Stats Counters -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+    <!-- Stat 1: Open OS -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex items-center justify-between">
+        <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">O.S. Em Aberto</p>
+            <p class="text-2xl font-bold text-white"><%= stats.osOpen %></p>
+        </div>
+        <div class="p-3 bg-orange-500/10 rounded-lg text-orange-400">
+            <i data-lucide="file-clock" class="w-6 h-6"></i>
+        </div>
+    </div>
+
+    <!-- Stat 2: Completed OS -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex items-center justify-between">
+        <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">O.S. Concluídas</p>
+            <p class="text-2xl font-bold text-white"><%= stats.osDone %></p>
+        </div>
+        <div class="p-3 bg-emerald-500/10 rounded-lg text-emerald-400">
+            <i data-lucide="file-check" class="w-6 h-6"></i>
+        </div>
+    </div>
+
+    <!-- Stat 3: Total Income -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex items-center justify-between">
+        <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Receitas</p>
+            <p class="text-2xl font-bold text-emerald-400"><%= formatCurrency(stats.totalIncome) %></p>
+        </div>
+        <div class="p-3 bg-emerald-500/10 rounded-lg text-emerald-400">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+        </div>
+    </div>
+
+    <!-- Stat 4: Total Expenses -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex items-center justify-between">
+        <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Despesas</p>
+            <p class="text-2xl font-bold text-rose-400"><%= formatCurrency(stats.totalExpense) %></p>
+        </div>
+        <div class="p-3 bg-rose-500/10 rounded-lg text-rose-400">
+            <i data-lucide="trending-down" class="w-6 h-6"></i>
+        </div>
+    </div>
+
+</div>
+
+<!-- Content Grid -->
+<div class="grid lg:grid-cols-3 gap-8">
+
+    <!-- Left columns: Recent Service Orders -->
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+                <h2 class="text-lg font-bold flex items-center gap-2 text-white">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 text-indigo-400"></i> Ordens de Serviço Recentes
+                </h2>
+                <a href="/os" class="text-xs text-indigo-400 hover:underline">Ver todas</a>
+            </div>
+
+            <% if (stats.recentOS.length === 0) { %>
+                <p class="text-slate-500 text-sm py-8 text-center">Nenhuma ordem de serviço cadastrada.</p>
+            <% } else { %>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-300">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400 font-medium">
+                                <th class="py-3">O.S. ID</th>
+                                <th class="py-3">Cliente</th>
+                                <th class="py-3">Dispositivo</th>
+                                <th class="py-3">Status</th>
+                                <th class="py-3">Valor</th>
+                                <th class="py-3 text-right">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60">
+                            <% stats.recentOS.forEach(os => { %>
+                                <tr class="hover:bg-slate-800/20 transition">
+                                    <td class="py-3.5 font-semibold text-white">#<%= os.id %></td>
+                                    <td class="py-3.5"><%= os.client_name %></td>
+                                    <td class="py-3.5">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                                            <%= os.brand %> <%= os.model %>
+                                        </span>
+                                    </td>
+                                    <td class="py-3.5">
+                                        <% if (os.status === 'Aberto') { %>
+                                            <span class="px-2 py-0.5 bg-yellow-500/10 text-yellow-500 rounded text-xs font-bold border border-yellow-500/20">Aberto</span>
+                                        <% } else if (os.status === 'Em Reparo') { %>
+                                            <span class="px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded text-xs font-bold border border-blue-500/20">Em Reparo</span>
+                                        <% } else if (os.status === 'Aguardando Peças') { %>
+                                            <span class="px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded text-xs font-bold border border-orange-500/20">Aguardando Peças</span>
+                                        <% } else if (os.status === 'Pronto') { %>
+                                            <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-xs font-bold border border-emerald-500/20">Pronto</span>
+                                        <% } else if (os.status === 'Entregue') { %>
+                                            <span class="px-2 py-0.5 bg-indigo-500/10 text-indigo-400 rounded text-xs font-bold border border-indigo-500/20">Entregue</span>
+                                        <% } else { %>
+                                            <span class="px-2 py-0.5 bg-slate-500/10 text-slate-400 rounded text-xs font-bold border border-slate-500/20"><%= os.status %></span>
+                                        <% } %>
+                                    </td>
+                                    <td class="py-3.5 font-bold text-white"><%= formatCurrency(os.total_price) %></td>
+                                    <td class="py-3.5 text-right">
+                                        <a href="/os/<%= os.id %>" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 hover:text-white rounded text-xs font-semibold transition border border-slate-700">
+                                            Visualizar
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Right Column: Low Stock warnings and Interactive Goal Widget -->
+    <div class="space-y-6">
+
+        <!-- Low stock warning card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <h2 class="text-lg font-bold flex items-center gap-2 text-white pb-4 border-b border-slate-800 mb-4">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i> Alerta de Estoque Baixo
+            </h2>
+
+            <% if (stats.lowStockItems.length === 0) { %>
+                <div class="flex items-center gap-3 text-emerald-400 bg-emerald-500/10 p-4 rounded-lg border border-emerald-500/20">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    <p class="text-xs font-semibold">Tudo em dia! Estoque ideal.</p>
+                </div>
+            <% } else { %>
+                <div class="space-y-3">
+                    <% stats.lowStockItems.forEach(item => { %>
+                        <div class="flex items-center justify-between p-3 bg-slate-800/40 rounded-lg border border-red-500/10">
+                            <div>
+                                <p class="text-sm font-semibold text-white"><%= item.item_name %></p>
+                                <p class="text-xs text-slate-400"><%= item.category %></p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-red-400"><%= item.quantity %> un.</p>
+                                <p class="text-xs text-slate-500">Mínimo: <%= item.min_quantity %></p>
+                            </div>
+                        </div>
+                    <% }) %>
+                    <div class="pt-2 text-center">
+                        <a href="/estoque" class="text-xs text-indigo-400 hover:underline font-bold">Gerenciar Estoque &rarr;</a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- 100k Challenge Progress Widget -->
+        <div class="bg-indigo-950/30 border border-indigo-500/20 rounded-xl p-6 relative overflow-hidden">
+            <div class="relative z-10 space-y-4">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    Meta R$ 100k em 6 Meses
+                </span>
+                <h3 class="text-lg font-extrabold text-white">Desafio de Faturamento</h3>
+                <p class="text-slate-300 text-xs">Simule o crescimento de novas assinaturas de clientes ou otimize os seus próprios reparos para faturar 100 mil reais.</p>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>Faturamento Atual</span>
+                        <span>Meta</span>
+                    </div>
+                    <div class="flex items-baseline justify-between text-white font-bold">
+                        <span class="text-lg text-emerald-400"><%= formatCurrency(stats.totalIncome) %></span>
+                        <span class="text-sm">R$ 100.000,00</span>
+                    </div>
+                </div>
+
+                <a href="/simulador" class="block w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition text-center shadow-lg shadow-indigo-600/20">
+                    Abrir Planejador de Metas 100k
+                </a>
+            </div>
+            <!-- Background glow -->
+            <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-indigo-600/10 rounded-full blur-2xl"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

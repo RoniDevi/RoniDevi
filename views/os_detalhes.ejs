@@ -1,0 +1,178 @@
+<%- include('partials/header') %>
+
+<!-- Top Navigation -->
+<div class="mb-6 flex items-center justify-between">
+    <a href="/os" class="text-xs font-bold text-slate-400 hover:text-white transition flex items-center gap-1.5 uppercase">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Voltar para Ordens de Serviço
+    </a>
+    <button onclick="window.print()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 transition flex items-center gap-1.5">
+        <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Recibo
+    </button>
+</div>
+
+<!-- Layout: OS Details & Update Form (Printable Area inside printable wrapper if needed, but we'll style print cleanly) -->
+<div class="grid lg:grid-cols-3 gap-8 items-start">
+
+    <!-- Left Column: O.S. Receipt / Information Sheet -->
+    <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-8 printable-card space-y-6">
+
+        <!-- Printable Header (Visible on print, neat on screen) -->
+        <div class="flex items-start justify-between pb-6 border-b border-slate-800">
+            <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-2 uppercase">Recibo de Entrada de Serviço</span>
+                <h2 class="text-2xl font-black text-white">ORDEM DE SERVIÇO #<%= os.id %></h2>
+                <p class="text-xs text-slate-400">FixGest Assistência Técnica</p>
+            </div>
+            <div class="text-right">
+                <p class="text-sm font-bold text-white"><%= new Date(os.entry_date).toLocaleDateString('pt-BR') %></p>
+                <p class="text-xs text-slate-500">Data de Entrada</p>
+                <% if (os.completion_date) { %>
+                    <p class="text-sm font-bold text-slate-300 mt-2"><%= new Date(os.completion_date).toLocaleDateString('pt-BR') %></p>
+                    <p class="text-xs text-slate-500">Data de Saída</p>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- 2 Columns: Client and Device Details -->
+        <div class="grid sm:grid-cols-2 gap-8 py-2">
+            <!-- Client Details -->
+            <div class="space-y-2">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Dados do Cliente</h3>
+                <p class="text-base font-bold text-white"><%= os.client_name %></p>
+                <p class="text-sm text-slate-300">WhatsApp: <span class="font-semibold"><%= os.client_phone %></span></p>
+                <p class="text-xs text-slate-400">Email: <%= os.client_email || 'Não informado' %></p>
+                <p class="text-xs text-slate-400 max-w-sm">Endereço: <%= os.client_address || 'Não cadastrado' %></p>
+            </div>
+
+            <!-- Device Details -->
+            <div class="space-y-2">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Dados do Equipamento</h3>
+                <p class="text-base font-bold text-white">
+                    <span class="px-2 py-0.5 bg-indigo-500/10 text-indigo-400 rounded text-xs font-bold uppercase mr-1.5"><%= os.device_type %></span>
+                    <%= os.brand %> <%= os.model %>
+                </p>
+                <p class="text-xs text-slate-300">Número de Série: <span class="font-mono text-slate-100 font-semibold"><%= os.device_serial || 'Não informado' %></span></p>
+            </div>
+        </div>
+
+        <!-- Problem Description Card -->
+        <div class="p-4 bg-slate-850 rounded-lg border border-slate-800">
+            <h4 class="text-xs font-bold text-slate-400 uppercase mb-1.5">Problema Declarado pelo Cliente</h4>
+            <p class="text-sm text-slate-200 whitespace-pre-line leading-relaxed"><%= os.problem_description %></p>
+        </div>
+
+        <!-- Technical Report Card -->
+        <% if (os.technical_report) { %>
+            <div class="p-4 bg-indigo-950/20 rounded-lg border border-indigo-500/10">
+                <h4 class="text-xs font-bold text-indigo-400 uppercase mb-1.5">Laudo Técnico / Peças Utilizadas</h4>
+                <p class="text-sm text-slate-200 whitespace-pre-line leading-relaxed"><%= os.technical_report %></p>
+            </div>
+        <% } else { %>
+            <div class="p-4 bg-slate-850/40 rounded-lg border border-dashed border-slate-700">
+                <h4 class="text-xs font-bold text-slate-400 uppercase mb-1.5">Laudo Técnico</h4>
+                <p class="text-xs text-slate-500 italic">Nenhum laudo técnico inserido ainda. Preencha o formulário lateral para atualizar.</p>
+            </div>
+        <% } %>
+
+        <!-- Terms and Signatures (Perfect for the printed receipt) -->
+        <div class="pt-8 border-t border-slate-800/80 grid sm:grid-cols-2 gap-12 text-[10px] text-slate-500 leading-normal">
+            <div class="space-y-1">
+                <p class="font-semibold text-slate-400">TERMOS DE RECEBIMENTO:</p>
+                <p>O aparelho acima foi recebido no estado físico descrito. Orçamentos têm validade de 5 dias. Serviços e peças trocadas possuem garantia legal de 90 dias contra defeitos de fabricação.</p>
+            </div>
+            <div class="flex flex-col justify-end text-center pt-8">
+                <div class="border-t border-slate-700 w-full mb-1"></div>
+                <p>Assinatura do Cliente</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: Update O.S. Info & Control center -->
+    <div class="space-y-6">
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-1.5">
+                <i data-lucide="edit" class="w-5 h-5 text-indigo-400"></i> Atualizar Estado da O.S.
+            </h3>
+
+            <form action="/os/<%= os.id %>/atualizar" method="POST" class="space-y-4">
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Status do Serviço</label>
+                    <select name="status" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                        <option value="Aberto" <%= os.status === 'Aberto' ? 'selected' : '' %>>Aberto</option>
+                        <option value="Em Reparo" <%= os.status === 'Em Reparo' ? 'selected' : '' %>>Em Reparo</option>
+                        <option value="Aguardando Peças" <%= os.status === 'Aguardando Peças' ? 'selected' : '' %>>Aguardando Peças</option>
+                        <option value="Pronto" <%= os.status === 'Pronto' ? 'selected' : '' %>>Pronto</option>
+                        <option value="Entregue" <%= os.status === 'Entregue' ? 'selected' : '' %>>Entregue</option>
+                        <option value="Cancelado" <%= os.status === 'Cancelado' ? 'selected' : '' %>>Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Status Pagamento</label>
+                    <select name="payment_status" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                        <option value="Pendente" <%= os.payment_status === 'Pendente' ? 'selected' : '' %>>Pendente</option>
+                        <option value="Pago" <%= os.payment_status === 'Pago' ? 'selected' : '' %>>Pago</option>
+                        <option value="Cancelado" <%= os.payment_status === 'Cancelado' ? 'selected' : '' %>>Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Valor do Serviço (R$)</label>
+                    <input type="number" step="0.01" name="total_price" value="<%= os.total_price %>" required
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 font-bold text-emerald-400" />
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Laudo Técnico / Peças Utilizadas</label>
+                    <textarea name="technical_report" rows="4" placeholder="Ex: Efetuado reparo nos barramentos de energia e substituição da tela frontal de smartphone. Testado e ok."
+                              class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500"><%= os.technical_report %></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-sm transition shadow-lg shadow-indigo-600/30">
+                    Salvar Alterações
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<!-- Print-only CSS style override helper -->
+<style>
+    @media print {
+        body {
+            background: white !important;
+            color: black !important;
+        }
+        main {
+            margin-left: 0 !important;
+            padding: 0 !important;
+        }
+        .fixed, nav, footer, button, form, a, select, textarea, .px-4.py-2, .space-y-6 > :not(.printable-card) {
+            display: none !important;
+        }
+        .printable-card {
+            border: none !important;
+            background: white !important;
+            color: black !important;
+            box-shadow: none !important;
+            width: 100% !important;
+            padding: 0 !important;
+        }
+        .printable-card text, .printable-card p, .printable-card h2, .printable-card h3, .printable-card h4, .printable-card span {
+            color: black !important;
+        }
+        .printable-card div, .printable-card span {
+            border-color: #ddd !important;
+        }
+        .bg-slate-850, .bg-indigo-950\/20 {
+            background: #f3f4f6 !important;
+            border-color: #ddd !important;
+        }
+    }
+</style>
+
+<%- include('partials/footer') %>

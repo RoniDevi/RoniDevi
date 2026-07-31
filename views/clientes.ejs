@@ -1,0 +1,183 @@
+<%- include('partials/header') %>
+
+<!-- Top Header section -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 border-b border-slate-800 mb-8 gap-4">
+    <div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white">Clientes Cadastrados</h1>
+        <p class="text-slate-400 text-sm mt-1">Gerencie a carteira de clientes e seus dispositivos associados.</p>
+    </div>
+    <div>
+        <button onclick="toggleModal('modal-client')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-bold transition flex items-center gap-2 text-white">
+            <i data-lucide="plus" class="w-4 h-4"></i> Novo Cliente
+        </button>
+    </div>
+</div>
+
+<!-- Search Input -->
+<div class="mb-8">
+    <form action="/clientes" method="GET" class="flex gap-3 max-w-md">
+        <div class="relative flex-1">
+            <input type="text" name="search" placeholder="Buscar por nome, telefone ou email..." value="<%= search %>"
+                   class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm pl-10" />
+            <div class="absolute left-3.5 top-3 text-slate-500">
+                <i data-lucide="search" class="w-4 h-4"></i>
+            </div>
+        </div>
+        <button type="submit" class="px-5 py-2.5 bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold rounded-xl text-sm transition">
+            Filtrar
+        </button>
+        <% if (search) { %>
+            <a href="/clientes" class="px-3 py-2.5 bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 rounded-xl text-sm font-semibold transition flex items-center">
+                Limpar
+            </a>
+        <% } %>
+    </form>
+</div>
+
+<!-- Clients List -->
+<div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+    <% if (clients.length === 0) { %>
+        <p class="text-slate-500 text-sm py-12 text-center">Nenhum cliente cadastrado.</p>
+    <% } else { %>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-300">
+                <thead>
+                    <tr class="border-b border-slate-800 text-slate-400 font-medium pb-2">
+                        <th class="py-3">Nome</th>
+                        <th class="py-3">Contato</th>
+                        <th class="py-3">Endereço</th>
+                        <th class="py-3 text-center">Aparelhos</th>
+                        <th class="py-3 text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                    <% clients.forEach(client => { %>
+                        <tr class="hover:bg-slate-800/20 transition">
+                            <td class="py-4">
+                                <p class="font-bold text-white text-base"><%= client.name %></p>
+                                <p class="text-xs text-slate-500"><%= client.email || 'Sem email cadastrado' %></p>
+                            </td>
+                            <td class="py-4">
+                                <span class="text-sm font-semibold text-slate-200"><%= client.phone %></span>
+                            </td>
+                            <td class="py-4 text-slate-400 text-xs max-w-xs truncate">
+                                <%= client.address || 'Não informado' %>
+                            </td>
+                            <td class="py-4 text-center">
+                                <span class="px-2.5 py-1 bg-indigo-500/10 text-indigo-400 rounded-full text-xs font-bold border border-indigo-500/20">
+                                    <%= client.devices_count %> un.
+                                </span>
+                            </td>
+                            <td class="py-4 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="/clientes/<%= client.id %>" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition border border-slate-700 flex items-center gap-1">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Ficha
+                                    </a>
+                                    <form action="/clientes/<%= client.id %>/deletar" method="POST" onsubmit="return confirm('Deseja realmente remover este cliente e todas as suas ordens associadas?')" class="inline">
+                                        <button type="submit" class="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-lg transition">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</div>
+
+<!-- Modal: Novo Cliente -->
+<div id="modal-client" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+        <!-- Header -->
+        <div class="flex items-center justify-between p-6 border-b border-slate-800 bg-slate-850">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="user-plus" class="text-indigo-400"></i> Cadastrar Novo Cliente
+            </h2>
+            <button onclick="toggleModal('modal-client')" class="text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <form action="/clientes/novo" method="POST" class="p-6 space-y-6">
+            <!-- 2 Column Client Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Nome Completo *</label>
+                    <input type="text" name="name" required placeholder="Ex: Lucas Abreu"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">WhatsApp / Celular *</label>
+                    <input type="text" name="phone" required placeholder="Ex: (11) 99999-9999"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">E-mail</label>
+                    <input type="email" name="email" placeholder="Ex: lucas@email.com"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Endereço</label>
+                    <input type="text" name="address" placeholder="Ex: Av. Paulista, 1000 - Apto 5"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm" />
+                </div>
+            </div>
+
+            <!-- Optional Device section during quick registration -->
+            <div class="pt-4 border-t border-slate-800">
+                <h3 class="text-sm font-bold text-slate-300 mb-3 flex items-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-indigo-400"></i> Vincular Dispositivo Inicial (Opcional)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-400">Tipo</label>
+                        <select name="device_type" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 text-sm">
+                            <option value="">Nenhum</option>
+                            <option value="Smartphone">Smartphone</option>
+                            <option value="Notebook">Notebook</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Tablet">Tablet</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-400">Marca</label>
+                        <input type="text" name="device_brand" placeholder="Ex: Apple" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-400">Modelo</label>
+                        <input type="text" name="device_model" placeholder="Ex: iPhone 11" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-400">Nº de Série</label>
+                        <input type="text" name="device_serial" placeholder="Ex: SN-82193" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+                <button type="button" onclick="toggleModal('modal-client')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 font-semibold rounded-lg text-sm transition border border-slate-700">
+                    Cancelar
+                </button>
+                <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-sm transition shadow-lg shadow-indigo-600/30">
+                    Salvar Cliente
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleModal(id) {
+        const modal = document.getElementById(id);
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

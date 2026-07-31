@@ -1,0 +1,274 @@
+<%- include('partials/header') %>
+
+<!-- Top Header section -->
+<div class="pb-8 border-b border-slate-800 mb-8">
+    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-3">
+        Plano de Crescimento 6 Meses
+    </span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-white">Simulador de Metas: R$ 100 Mil Reais em 6 Meses</h1>
+    <p class="text-slate-400 text-sm mt-1">Configure parâmetros do seu negócio SaaS ou da sua própria assistência para ver projeções de faturamento detalhadas.</p>
+</div>
+
+<!-- Grid Layout: Simulator Controls & Projections -->
+<div class="grid lg:grid-cols-3 gap-8">
+
+    <!-- Left Column: Controls and Parameters -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6">
+        <h3 class="text-base font-bold text-white flex items-center gap-1.5 pb-3 border-b border-slate-800">
+            <i data-lucide="sliders" class="w-5 h-5 text-indigo-400"></i> Parâmetros do Negócio
+        </h3>
+
+        <div class="space-y-4">
+            <!-- 1. Model Type -->
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-400 uppercase">Modelo Simulado</label>
+                <select id="model_type" onchange="runSimulation()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                    <option value="saas">SaaS (Assinatura Recorrente + Planos Anuais)</option>
+                    <option value="assist">Assistência Física (Reparo de Celulares e Notebooks)</option>
+                </select>
+            </div>
+
+            <!-- Parameters for SaaS -->
+            <div id="saas_inputs" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Ticket Médio Mensal (R$)</label>
+                    <input type="number" id="saas_ticket" value="99.00" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Novos Assinantes / Mês</label>
+                    <input type="number" id="saas_new_clients" value="30" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Chun Rate (% Cancelamento Mensal)</label>
+                    <input type="number" id="saas_churn" value="4" step="0.1" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Planos Anuais Fechados / Mês</label>
+                    <input type="number" id="saas_annuals" value="5" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                    <p class="text-[10px] text-slate-500 italic">Cada plano anual gera R$ 800,00 de faturamento de caixa imediato.</p>
+                </div>
+            </div>
+
+            <!-- Parameters for Assistência Física -->
+            <div id="assist_inputs" class="space-y-4 hidden">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Ticket Médio de Reparo (R$)</label>
+                    <input type="number" id="assist_ticket" value="350.00" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Nº de Serviços Realizados / Mês</label>
+                    <input type="number" id="assist_services" value="65" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Custo Médio de Peças por Serviço (%)</label>
+                    <input type="number" id="assist_cost_pct" value="35" oninput="runSimulation()"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Interactive Financial Output Projections -->
+    <div class="lg:col-span-2 space-y-6">
+
+        <!-- Summary Dashboard for Simulation -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <h3 class="text-base font-bold text-white mb-4 flex items-center gap-1.5">
+                <i data-lucide="line-chart" class="w-5 h-5 text-indigo-400"></i> Resultados do Cenário após 6 Meses
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <!-- Total Accumulated Revenue -->
+                <div class="p-4 bg-indigo-950/20 rounded-lg border border-indigo-500/20 space-y-1">
+                    <p class="text-xs text-indigo-400 uppercase font-semibold">Faturamento Acumulado (6 Meses)</p>
+                    <p id="result_accumulated" class="text-3xl font-black text-white">R$ 0,00</p>
+                </div>
+
+                <!-- MRR or Monthly Income in Month 6 -->
+                <div class="p-4 bg-slate-850 rounded-lg border border-slate-800 space-y-1">
+                    <p id="result_recurring_title" class="text-xs text-slate-400 uppercase font-semibold">Receita Mensal Recorrente (Mês 6)</p>
+                    <p id="result_recurring" class="text-3xl font-black text-emerald-400">R$ 0,00</p>
+                </div>
+            </div>
+
+            <!-- Challenge Status bar indicator -->
+            <div class="p-4 bg-slate-850/40 rounded-lg border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-400">PROGRESSO ATÉ A META DE R$ 100K:</span>
+                    <span id="challenge_percent" class="text-indigo-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                    <div id="challenge_progress_bar" class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p id="challenge_badge" class="text-[11px] font-bold text-emerald-400 mt-1"></p>
+            </div>
+        </div>
+
+        <!-- Monthly Projection Breakdown Table -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <h3 class="text-base font-bold text-white mb-4 flex items-center gap-1.5">
+                <i data-lucide="list" class="w-5 h-5 text-indigo-400"></i> Detalhamento Mensal das Projeções
+            </h3>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider pb-2">
+                            <th class="py-3">Mês</th>
+                            <th class="py-3 text-center" id="col_rec_clients">Assinantes Ativos</th>
+                            <th class="py-3 text-right" id="col_rec_revenue">Receita Recorrente</th>
+                            <th class="py-3 text-right" id="col_extra_revenue">Receita Extra/Anual</th>
+                            <th class="py-3 text-right">Faturamento Total</th>
+                            <th class="py-3 text-right">Faturamento Acumulado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projection_table_body" class="divide-y divide-slate-800/60">
+                        <!-- Dynamic rows will be rendered here by script -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function formatBRL(val) {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+    }
+
+    function runSimulation() {
+        const modelType = document.getElementById('model_type').value;
+        const saasInputs = document.getElementById('saas_inputs');
+        const assistInputs = document.getElementById('assist_inputs');
+
+        const colRecClients = document.getElementById('col_rec_clients');
+        const colRecRevenue = document.getElementById('col_rec_revenue');
+        const colExtraRevenue = document.getElementById('col_extra_revenue');
+
+        const tbody = document.getElementById('projection_table_body');
+        tbody.innerHTML = '';
+
+        let accumulated = 0;
+        let month6Recurring = 0;
+
+        if (modelType === 'saas') {
+            saasInputs.classList.remove('hidden');
+            assistInputs.classList.add('hidden');
+
+            colRecClients.textContent = "Assinantes Ativos";
+            colRecRevenue.textContent = "Receita Recorrente (MRR)";
+            colExtraRevenue.textContent = "Planos Anuais (Caixa)";
+            document.getElementById('result_recurring_title').textContent = "Receita Mensal Recorrente (Mês 6)";
+
+            const ticket = parseFloat(document.getElementById('saas_ticket').value) || 0;
+            const monthlyNew = parseInt(document.getElementById('saas_new_clients').value) || 0;
+            const churnRate = (parseFloat(document.getElementById('saas_churn').value) || 0) / 100;
+            const annualNew = parseInt(document.getElementById('saas_annuals').value) || 0;
+
+            let activeSubscribers = 0;
+
+            for (let i = 1; i <= 6; i++) {
+                // Apply churn to previous month base
+                if (i > 1) {
+                    activeSubscribers = activeSubscribers * (1 - churnRate);
+                }
+                // Add new monthly subscribers
+                activeSubscribers += monthlyNew;
+
+                const recurringRevenue = activeSubscribers * ticket;
+                const extraRevenue = annualNew * 800; // Annual plan yields R$ 800 upfront
+                const monthlyTotal = recurringRevenue + extraRevenue;
+                accumulated += monthlyTotal;
+
+                if (i === 6) {
+                    month6Recurring = recurringRevenue;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-800/20 transition text-sm";
+                tr.innerHTML = `
+                    <td class="py-3 font-semibold text-white">Mês ${i}</td>
+                    <td class="py-3 text-center text-slate-300 font-semibold">${Math.round(activeSubscribers)}</td>
+                    <td class="py-3 text-right text-emerald-400 font-semibold">${formatBRL(recurringRevenue)}</td>
+                    <td class="py-3 text-right text-indigo-400 font-semibold">${formatBRL(extraRevenue)}</td>
+                    <td class="py-3 text-right text-white font-bold">${formatBRL(monthlyTotal)}</td>
+                    <td class="py-3 text-right text-indigo-300 font-bold">${formatBRL(accumulated)}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            document.getElementById('result_accumulated').textContent = formatBRL(accumulated);
+            document.getElementById('result_recurring').textContent = formatBRL(month6Recurring);
+
+        } else {
+            saasInputs.classList.add('hidden');
+            assistInputs.classList.remove('hidden');
+
+            colRecClients.textContent = "Serviços/Mês";
+            colRecRevenue.textContent = "Faturamento Bruto";
+            colExtraRevenue.textContent = "Custo de Peças";
+            document.getElementById('result_recurring_title').textContent = "Lucro Líquido (Mês 6)";
+
+            const ticket = parseFloat(document.getElementById('assist_ticket').value) || 0;
+            const numServices = parseInt(document.getElementById('assist_services').value) || 0;
+            const costPct = (parseFloat(document.getElementById('assist_cost_pct').value) || 0) / 100;
+
+            const grossRevenue = ticket * numServices;
+            const partsCost = grossRevenue * costPct;
+            const netProfit = grossRevenue - partsCost;
+
+            for (let i = 1; i <= 6; i++) {
+                accumulated += netProfit;
+
+                if (i === 6) {
+                    month6Recurring = netProfit;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-800/20 transition text-sm";
+                tr.innerHTML = `
+                    <td class="py-3 font-semibold text-white">Mês ${i}</td>
+                    <td class="py-3 text-center text-slate-300 font-semibold">${numServices}</td>
+                    <td class="py-3 text-right text-emerald-400 font-semibold">${formatBRL(grossRevenue)}</td>
+                    <td class="py-3 text-right text-rose-400 font-semibold">${formatBRL(partsCost)}</td>
+                    <td class="py-3 text-right text-white font-bold">${formatBRL(netProfit)}</td>
+                    <td class="py-3 text-right text-indigo-300 font-bold">${formatBRL(accumulated)}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            document.getElementById('result_accumulated').textContent = formatBRL(accumulated);
+            document.getElementById('result_recurring').textContent = formatBRL(month6Recurring);
+        }
+
+        // Calculate and display progress bar status
+        const progressPercentage = Math.min(Math.round((accumulated / 100000) * 100), 1000); // allow over 100%
+        document.getElementById('challenge_percent').textContent = `${progressPercentage}%`;
+        document.getElementById('challenge_progress_bar').style.width = `${Math.min(progressPercentage, 100)}%`;
+
+        const badge = document.getElementById('challenge_badge');
+        if (accumulated >= 100000) {
+            badge.textContent = "🎉 PARABÉNS! Meta de R$ 100k atingida e superada com sucesso!";
+            badge.className = "text-[11px] font-bold text-emerald-400 mt-1";
+        } else {
+            const missing = 100000 - accumulated;
+            badge.textContent = `Faltam apenas ${formatBRL(missing)} para alcançar os R$ 100 mil de faturamento acumulado.`;
+            badge.className = "text-[11px] font-bold text-yellow-500 mt-1";
+        }
+    }
+
+    // Run on init
+    window.onload = function() {
+        runSimulation();
+    }
+</script>
+
+<%- include('partials/footer') %>
